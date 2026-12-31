@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti • Feliz 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f101a;
+      --bg-glow: #1f2238;
+      --gold: #e6c57a;
+      --gold-soft: rgba(230, 197, 122, 0.25);
+      --paper: #fdfaf3;
+      --ink: #2a2623;
+      --envelope: #1c1f33;
+      --envelope-flap: #252942;
+      --seal: #b63b47;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, var(--bg-glow), var(--bg-dark) 70%);
+      color: #f5f2eb;
+      font-family: 'Inter', sans-serif;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de estrellas */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 75% 15%, var(--gold), transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 10% 70%, var(--gold), transparent),
+        radial-gradient(1px 1px at 60% 45%, #fff, transparent);
+      opacity: 0.6;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.35; }
+      to { opacity: 0.75; }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    /* Contenedor del sobre */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 240px;
+      cursor: pointer;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-wrapper.opened {
+      opacity: 0;
+      transform: scale(0.92) translateY(20px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope);
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 190px solid transparent;
+      border-right: 190px solid transparent;
+      border-top: 130px solid var(--envelope-flap);
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      z-index: 2;
+    }
+
+    @media (max-width: 420px) {
+      .flap {
+        border-left-width: 45vw;
+        border-right-width: 45vw;
+      }
+    }
+
+    .seal {
+      position: absolute;
+      top: 106px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d94e5c, var(--seal));
+      border: 2px solid rgba(230, 197, 122, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: #fdf6e7;
+      z-index: 3;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover .seal {
+      transform: translateX(-50%) scale(1.08);
+    }
+
+    .envelope-hint {
+      position: absolute;
+      bottom: 24px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    /* Carta abierta */
+    .letter {
+      background: var(--paper);
+      color: var(--ink);
+      width: 100%;
+      padding: 42px 34px;
+      border-radius: 10px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(230, 197, 122, 0.55);
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      display: none;
+    }
+
+    .letter.show {
+      display: block;
+      animation: revealLetter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealLetter {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-date {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #9e8145;
+      margin-bottom: 18px;
+    }
+
+    .letter h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: #1f1b18;
+      margin-bottom: 22px;
+      line-height: 1.2;
+    }
+
+    .letter p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      color: #342f2b;
+    }
+
+    .signature {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(158, 129, 69, 0.25);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: #1f1b18;
+    }
+
+    .replay-btn {
+      margin-top: 22px;
+      background: transparent;
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(230, 197, 122, 0.12);
+    }
+
+    /* Canvas confeti */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (max-width: 480px) {
+      .letter {
+        padding: 32px 24px;
+      }
+      .letter h1 {
+        font-size: 1.85rem;
+      }
+      .letter p {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <canvas id="confetti"></canvas>
+
+  <main class="scene">
+    <div class="top-label">31 · XII · 2026 — 01 · I · 2027</div>
+
+    <!-- Sobre cerrado -->
+    <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-label="Abrir carta">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="seal">❤</div>
+        <div class="envelope-hint">Toca para abrir en Año Nuevo</div>
+      </div>
+    </div>
+
+    <!-- Contenido de la carta -->
+    <article class="letter" id="letter">
+      <div class="letter-date">1 de enero de 2027</div>
+      <h1>Feliz 2027, amor.</h1>
+
+      <p>
+        Quería que lo primero que abrieras este año fuera un pedacito de mí.
+        Gracias por haber sido mi calma, mis risas y mi lugar favorito en 2026
+        —en los días fáciles y también en los que pesaron más.
+      </p>
+
+      <p>
+        Me encanta cómo construimos nuestra historia, los planes que se nos ocurren
+        a mitad de la nada y la tranquilidad de saber que estamos en el mismo equipo.
+      </p>
+
+      <p>
+        Para este nuevo ciclo te deseo salud, proyectos que te emocionen y muchos
+        momentos en los que te sientas orgulloso de ti. Yo aquí sigo, con las mismas
+        ganas de acompañarte.
+      </p>
+
+      <div class="signature">
+        Feliz Año Nuevo. Te amo.<br />
+        — Jessica
+      </div>
+    </article>
+
+    <button class="replay-btn" id="replayBtn" style="display: none;">Volver a cerrar el sobre</button>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const replayBtn = document.getElementById('replayBtn');
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#e6c57a', '#f7e6b7', '#ffffff', '#d94e5c'];
+      particles = Array.from({ length: 75 }, () => ({
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2 - 40,
+        vx: (Math.random() - 0.5) * 9,
+        vy: Math.random() * -8 - 2,
+        size: Math.random() * 5 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        decay: Math.random() * 0.008 + 0.006,
+        rotation: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10
+      }));
+
+      if (animationId) cancelAnimationFrame(animationId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.life -= p.decay;
+        p.rotation += p.vr;
+
+        if (p.life > 0) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      });
+
+      particles = particles.filter(p => p.life > 0);
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function openLetter() {
+      envelope.classList.add('opened');
+      letter.classList.add('show');
+      replayBtn.style.display = 'inline-block';
+      launchConfetti();
+    }
+
+    envelope.addEventListener('click', openLetter);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openLetter();
+    });
+
+    replayBtn.addEventListener('click', () => {
+      letter.classList.remove('show');
+      envelope.classList.remove('opened');
+      replayBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
