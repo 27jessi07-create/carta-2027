@@ -458,8 +458,6 @@
 
     <div class="actions">
       <button class="btn" id="replayBtn" style="display: none;">Volver a cerrar el sobre</button>
-      <!-- Quita este botón antes de enviárselo si quieres bloqueo estricto -->
-      <button class="btn" id="previewBtn">Modo prueba: desbloquear</button>
     </div>
   </main>
 
@@ -478,7 +476,6 @@
     const envelopeHint = document.getElementById('envelopeHint');
     const letter = document.getElementById('letter');
     const replayBtn = document.getElementById('replayBtn');
-    const previewBtn = document.getElementById('previewBtn');
 
     let isUnlocked = false;
     let isOpened = false;
@@ -611,13 +608,6 @@
       letter.classList.remove('show');
       envelope.classList.remove('opened');
       replayBtn.style.display = 'none';
-    });
-
-    previewBtn.addEventListener('click', () => {
-      isUnlocked = true;
-      syncLockState();
-      handleEnvelopeClick();
-      previewBtn.style.display = 'none';
     });
   </script>
 </body>
