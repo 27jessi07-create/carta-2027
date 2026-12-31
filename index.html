@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para ti • Feliz 2027</title>
+  <title>Para Misael • Feliz 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f101a;
-      --bg-glow: #1f2238;
+      --bg-dark: #0e1019;
+      --bg-glow: #1f243d;
       --gold: #e6c57a;
-      --gold-soft: rgba(230, 197, 122, 0.25);
+      --gold-soft: rgba(230, 197, 122, 0.28);
       --paper: #fdfaf3;
       --ink: #2a2623;
-      --envelope: #1c1f33;
-      --envelope-flap: #252942;
+      --envelope: #1a1e33;
+      --envelope-flap: #252b47;
       --seal: #b63b47;
     }
 
@@ -32,15 +32,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, var(--bg-glow), var(--bg-dark) 70%);
+      background: radial-gradient(circle at top, var(--bg-glow), var(--bg-dark) 72%);
       color: #f5f2eb;
       font-family: 'Inter', sans-serif;
-      padding: 24px 16px;
+      padding: 28px 16px 48px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Fondo de estrellas */
     .stars {
       position: fixed;
       inset: 0;
@@ -52,20 +51,20 @@
         radial-gradient(1px 1px at 85% 60%, #fff, transparent),
         radial-gradient(1.2px 1.2px at 10% 70%, var(--gold), transparent),
         radial-gradient(1px 1px at 60% 45%, #fff, transparent);
-      opacity: 0.6;
+      opacity: 0.65;
       animation: twinkle 4s ease-in-out infinite alternate;
     }
 
     @keyframes twinkle {
       from { opacity: 0.35; }
-      to { opacity: 0.75; }
+      to { opacity: 0.78; }
     }
 
     .scene {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -74,23 +73,82 @@
 
     .top-label {
       font-size: 0.78rem;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold);
+      text-align: center;
+    }
+
+    /* Temporizador */
+    .countdown-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(20, 24, 41, 0.78);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .countdown-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: #f7efe0;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-unit {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 197, 122, 0.18);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .time-value {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #c8c4bc;
+    }
+
+    .lock-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #d6d1c7;
       opacity: 0.9;
     }
 
-    /* Contenedor del sobre */
+    /* Sobre */
     .envelope-wrapper {
       position: relative;
       width: 100%;
-      max-width: 380px;
-      height: 240px;
+      max-width: 390px;
+      height: 245px;
       cursor: pointer;
       transition: transform 0.6s ease, opacity 0.6s ease;
     }
 
-    .envelope-wrapper:hover {
+    .envelope-wrapper.locked {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .envelope-wrapper:not(.locked):hover {
       transform: translateY(-4px);
     }
 
@@ -106,7 +164,7 @@
       width: 100%;
       height: 100%;
       background: var(--envelope);
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--gold-soft);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       overflow: hidden;
@@ -118,17 +176,17 @@
       left: 0;
       width: 0;
       height: 0;
-      border-left: 190px solid transparent;
-      border-right: 190px solid transparent;
-      border-top: 130px solid var(--envelope-flap);
+      border-left: 195px solid transparent;
+      border-right: 195px solid transparent;
+      border-top: 132px solid var(--envelope-flap);
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
       z-index: 2;
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 430px) {
       .flap {
-        border-left-width: 45vw;
-        border-right-width: 45vw;
+        border-left-width: 46vw;
+        border-right-width: 46vw;
       }
     }
 
@@ -137,51 +195,60 @@
       top: 106px;
       left: 50%;
       transform: translateX(-50%);
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #d94e5c, var(--seal));
-      border: 2px solid rgba(230, 197, 122, 0.6);
+      border: 2px solid rgba(230, 197, 122, 0.65);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       color: #fdf6e7;
       z-index: 3;
       transition: transform 0.3s ease;
     }
 
-    .envelope-wrapper:hover .seal {
+    .envelope-wrapper:not(.locked):hover .seal {
       transform: translateX(-50%) scale(1.08);
     }
 
     .envelope-hint {
       position: absolute;
-      bottom: 24px;
+      bottom: 22px;
       width: 100%;
+      padding: 0 16px;
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       color: var(--gold);
-      letter-spacing: 0.04em;
     }
 
-    /* Carta abierta */
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* Carta */
     .letter {
       background: var(--paper);
       color: var(--ink);
       width: 100%;
       padding: 42px 34px;
-      border-radius: 10px;
+      border-radius: 12px;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(230, 197, 122, 0.55);
+      border: 1px solid rgba(230, 197, 122, 0.6);
+      display: none;
       opacity: 0;
       transform: translateY(28px) scale(0.96);
-      transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-      display: none;
     }
 
     .letter.show {
@@ -201,53 +268,95 @@
       text-transform: uppercase;
       letter-spacing: 0.22em;
       color: #9e8145;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .letter h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       font-weight: 600;
       color: #1f1b18;
-      margin-bottom: 22px;
-      line-height: 1.2;
+      margin-bottom: 18px;
+      line-height: 1.15;
     }
 
     .letter p {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       line-height: 1.65;
       margin-bottom: 16px;
       color: #342f2b;
     }
 
-    .signature {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(158, 129, 69, 0.25);
+    .wishes-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #1f1b18;
+      margin: 24px 0 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(158, 129, 69, 0.28);
+    }
+
+    .wishes-list {
+      list-style: none;
+      counter-reset: wish-counter;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 14px;
+      margin-bottom: 24px;
+    }
+
+    .wishes-list li {
+      counter-increment: wish-counter;
+      background: rgba(230, 197, 122, 0.12);
+      border: 1px solid rgba(158, 129, 69, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: #2a2623;
+    }
+
+    .wishes-list li::before {
+      content: counter(wish-counter) ". ";
+      font-weight: 600;
+      color: #9e8145;
+    }
+
+    .signature {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(158, 129, 69, 0.28);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
       font-style: italic;
       color: #1f1b18;
     }
 
-    .replay-btn {
-      margin-top: 22px;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn {
       background: transparent;
       border: 1px solid var(--gold-soft);
       color: var(--gold);
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.82rem;
       cursor: pointer;
       transition: background 0.25s ease;
     }
 
-    .replay-btn:hover {
-      background: rgba(230, 197, 122, 0.12);
+    .btn:hover {
+      background: rgba(230, 197, 122, 0.14);
     }
 
-    /* Canvas confeti */
     #confetti {
       position: fixed;
       inset: 0;
@@ -257,13 +366,13 @@
 
     @media (max-width: 480px) {
       .letter {
-        padding: 32px 24px;
+        padding: 32px 22px;
       }
       .letter h1 {
         font-size: 1.85rem;
       }
-      .letter p {
-        font-size: 1.15rem;
+      .wishes-list {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -273,21 +382,45 @@
   <canvas id="confetti"></canvas>
 
   <main class="scene">
-    <div class="top-label">31 · XII · 2026 — 01 · I · 2027</div>
+    <div class="top-label">Para Misael • 1 de enero de 2027 · 00:00</div>
 
-    <!-- Sobre cerrado -->
-    <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-label="Abrir carta">
+    <!-- Temporizador -->
+    <section class="countdown-box" id="countdownBox" aria-live="polite">
+      <div class="countdown-title" id="countdownTitle">Esta carta se abre en:</div>
+      <div class="countdown-grid">
+        <div class="time-unit">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+      <p class="lock-note" id="lockNote">Bloqueada hasta la medianoche del 1 de enero de 2027.</p>
+    </section>
+
+    <!-- Sobre -->
+    <div class="envelope-wrapper locked" id="envelope" role="button" tabindex="0" aria-label="Abrir carta de Año Nuevo">
       <div class="envelope">
         <div class="flap"></div>
-        <div class="seal">❤</div>
-        <div class="envelope-hint">Toca para abrir en Año Nuevo</div>
+        <div class="seal" id="seal">🔒</div>
+        <div class="envelope-hint" id="envelopeHint">Disponible a las 00:00 del 2027</div>
       </div>
     </div>
 
-    <!-- Contenido de la carta -->
+    <!-- Carta -->
     <article class="letter" id="letter">
-      <div class="letter-date">1 de enero de 2027</div>
-      <h1>Feliz 2027, amor.</h1>
+      <div class="letter-date">1 de enero de 2027 · 00:00</div>
+      <h1>Feliz 2027, Misael.</h1>
 
       <p>
         Quería que lo primero que abrieras este año fuera un pedacito de mí.
@@ -300,6 +433,22 @@
         a mitad de la nada y la tranquilidad de saber que estamos en el mismo equipo.
       </p>
 
+      <h2 class="wishes-title">12 deseos para nuestro 2027</h2>
+      <ol class="wishes-list">
+        <li>Nunca dejarnos</li>
+        <li>Ganarle a las peleas</li>
+        <li>Elegirnos todos los días</li>
+        <li>Hablarnos siempre con amor</li>
+        <li>No dormirnos enojados</li>
+        <li>Cuidar nuestro amor</li>
+        <li>Reírnos hasta que duela</li>
+        <li>Apoyarnos en las malas</li>
+        <li>Celebrar cada logro juntos</li>
+        <li>Tenernos paciencia siempre</li>
+        <li>Seguir siendo un equipo</li>
+        <li>Amarnos más bonito cada día</li>
+      </ol>
+
       <p>
         Para este nuevo ciclo te deseo salud, proyectos que te emocionen y muchos
         momentos en los que te sientas orgulloso de ti. Yo aquí sigo, con las mismas
@@ -307,21 +456,80 @@
       </p>
 
       <div class="signature">
-        Feliz Año Nuevo. Te amo.<br />
+        Feliz Año Nuevo, Misael. Te amo.<br />
         — Jessica
       </div>
     </article>
 
-    <button class="replay-btn" id="replayBtn" style="display: none;">Volver a cerrar el sobre</button>
+    <div class="actions">
+      <button class="btn" id="replayBtn" style="display: none;">Volver a cerrar el sobre</button>
+      <!-- Quita este botón antes de enviárselo si quieres bloqueo estricto -->
+      <button class="btn" id="previewBtn">Modo prueba: desbloquear</button>
+    </div>
   </main>
 
   <script>
+    // 1 de enero de 2027 a las 00:00:00 en la zona horaria local del dispositivo
+    const TARGET_DATE = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const countdownTitle = document.getElementById('countdownTitle');
+    const lockNote = document.getElementById('lockNote');
     const envelope = document.getElementById('envelope');
+    const seal = document.getElementById('seal');
+    const envelopeHint = document.getElementById('envelopeHint');
     const letter = document.getElementById('letter');
     const replayBtn = document.getElementById('replayBtn');
+    const previewBtn = document.getElementById('previewBtn');
+
+    let isUnlocked = false;
+    let isOpened = false;
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+    function syncLockState() {
+      const now = Date.now();
+      const diff = TARGET_DATE - now;
+
+      if (diff <= 0 || isUnlocked) {
+        isUnlocked = true;
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        countdownTitle.textContent = '¡Ya es 2027! El sobre está listo.';
+        lockNote.textContent = 'Toca el sobre para leer tu carta, Misael.';
+        envelope.classList.remove('locked');
+        seal.textContent = '❤';
+        envelopeHint.textContent = 'Toca para abrir tu carta';
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+
+      envelope.classList.add('locked');
+      seal.textContent = '🔒';
+      envelopeHint.textContent = 'Bloqueada hasta el 1 de enero · 00:00';
+    }
+
+    syncLockState();
+    setInterval(syncLockState, 1000);
+
+    // Confeti
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
-
     let particles = [];
     let animationId = null;
 
@@ -334,11 +542,11 @@
 
     function launchConfetti() {
       const colors = ['#e6c57a', '#f7e6b7', '#ffffff', '#d94e5c'];
-      particles = Array.from({ length: 75 }, () => ({
+      particles = Array.from({ length: 85 }, () => ({
         x: window.innerWidth / 2,
         y: window.innerHeight / 2 - 40,
-        vx: (Math.random() - 0.5) * 9,
-        vy: Math.random() * -8 - 2,
+        vx: (Math.random() - 0.5) * 9.5,
+        vy: Math.random() * -8.5 - 2,
         size: Math.random() * 5 + 3,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1,
@@ -379,22 +587,42 @@
       }
     }
 
-    function openLetter() {
+    function handleEnvelopeClick() {
+      syncLockState();
+      if (!isUnlocked) {
+        envelope.classList.remove('shake');
+        void envelope.offsetWidth;
+        envelope.classList.add('shake');
+        return;
+      }
+
+      isOpened = true;
       envelope.classList.add('opened');
       letter.classList.add('show');
       replayBtn.style.display = 'inline-block';
       launchConfetti();
     }
 
-    envelope.addEventListener('click', openLetter);
+    envelope.addEventListener('click', handleEnvelopeClick);
     envelope.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') openLetter();
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleEnvelopeClick();
+      }
     });
 
     replayBtn.addEventListener('click', () => {
+      isOpened = false;
       letter.classList.remove('show');
       envelope.classList.remove('opened');
       replayBtn.style.display = 'none';
+    });
+
+    previewBtn.addEventListener('click', () => {
+      isUnlocked = true;
+      syncLockState();
+      handleEnvelopeClick();
+      previewBtn.style.display = 'none';
     });
   </script>
 </body>
